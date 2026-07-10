@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dchosen Concept — Clarity, by design.</title>
+<meta name="description" content="Dchosen Concept guides students, businesses, and homeowners through transformation — educational consultation, brand design, and painting, under one studio.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#14171F;
+    --ink-soft:#2A2F3B;
+    --paper:#FAF8F4;
+    --paper-dim:#F1EEE6;
+    --coral:#FF6B4A;
+    --coral-deep:#E8502F;
+    --gold:#F2B705;
+    --gold-deep:#D69E00;
+    --teal:#0E7C7B;
+    --teal-deep:#0A5F5E;
+    --slate:#5B6270;
+    --line: rgba(20,23,31,0.10);
+    --line-light: rgba(250,248,244,0.14);
+    --shadow-lg: 0 30px 60px -20px rgba(20,23,31,0.25);
+    --shadow-sm: 0 8px 24px -12px rgba(20,23,31,0.18);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.05;
+  }
+
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  button{font-family:inherit; cursor:pointer;}
+  ul{list-style:none;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--slate);
+    display:inline-flex;
+    align-items:center;
+    gap:0.5rem;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+
+  .wrap{max-width:1220px; margin:0 auto; padding:0 28px;}
+
+  :focus-visible{outline:2px solid var(--coral); outline-offset:3px; border-radius:4px;}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .8s cubic-bezier(.16,.84,.44,1), transform .8s cubic-bezier(.16,.84,.44,1);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  .stagger > * {transition-delay: calc(var(--i, 0) * 90ms);}
+
+  /* ---------- NAVBAR ---------- */
+  header.nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:18px 0;
+    transition: padding .35s ease, background .35s ease, box-shadow .35s ease, border-color .35s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.nav.scrolled{
+    padding:12px 0;
+    background:rgba(250,248,244,0.72);
+    backdrop-filter:blur(16px) saturate(160%);
+    -webkit-backdrop-filter:blur(16px) saturate(160%);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 8px 30px -20px rgba(20,23,31,0.3);
+  }
+  .nav-inner{display:flex; align-items:center; justify-content:space-between;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Fraunces',serif; font-weight:600; font-size:1.28rem;}
+  .brand-mark{
+    width:34px;height:34px;border-radius:9px;
+    background: conic-gradient(from 200deg, var(--coral), var(--gold), var(--teal), var(--coral));
+    box-shadow: inset 0 0 0 2px rgba(250,248,244,0.5);
+    flex-shrink:0;
+  }
+  .nav-links{display:flex; align-items:center; gap:2.1rem;}
+  .nav-links a{
+    font-size:0.92rem; font-weight:500; color:var(--ink-soft);
+    position:relative; padding:4px 0;
+  }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:0; height:1.5px; width:0;
+    background:var(--coral); transition:width .3s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--ink); color:var(--paper);
+    padding:11px 20px; border-radius:100px; font-size:0.88rem; font-weight:600;
+    border:1px solid var(--ink); transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .nav-cta:hover{transform:translateY(-2px); box-shadow:0 14px 26px -12px rgba(20,23,31,0.45); background:var(--ink-soft);}
+  .nav-burger{display:none; flex-direction:column; gap:5px; width:26px; background:none; border:none;}
+  .nav-burger span{height:2px; background:var(--ink); border-radius:2px; transition:.3s;}
+  .mobile-menu{
+    display:none; position:fixed; inset:0; z-index:99; background:var(--paper);
+    padding:100px 28px 40px; flex-direction:column; gap:1.6rem;
+    transform:translateX(100%); transition:transform .4s cubic-bezier(.16,.84,.44,1);
+  }
+  .mobile-menu.open{transform:translateX(0);}
+  .mobile-menu a{font-family:'Fraunces',serif; font-size:1.7rem; font-weight:500;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; padding:168px 0 100px; overflow:hidden;
+    background:
+      radial-gradient(ellipse 700px 480px at 82% -10%, rgba(255,107,74,0.14), transparent 60%),
+      radial-gradient(ellipse 600px 500px at 5% 20%, rgba(14,124,123,0.10), transparent 60%);
+  }
+  #blob{
+    position:absolute; width:520px; height:520px; border-radius:50%;
+    background:radial-gradient(circle, rgba(242,183,5,0.20), rgba(255,107,74,0.10) 55%, transparent 72%);
+    filter:blur(10px); pointer-events:none; z-index:0;
+    transition: transform 1.4s cubic-bezier(.16,.84,.44,1);
+    top:-120px; right:-80px;
+  }
+  .hero-inner{position:relative; z-index:1; max-width:760px;}
+  .hero h1{font-size:clamp(2.6rem, 6vw, 4.6rem); margin:22px 0 24px;}
+  .hero h1 em{font-style:italic; font-weight:400; color:var(--coral-deep);}
+  .hero p.sub{font-size:1.18rem; color:var(--slate); max-width:600px; line-height:1.65; margin-bottom:2.6rem;}
+  .hero-actions{display:flex; align-items:center; gap:1.4rem; flex-wrap:wrap;}
+
+  .btn-primary{
+    background:var(--ink); color:var(--paper); padding:16px 30px; border-radius:100px;
+    font-weight:600; font-size:0.96rem; display:inline-flex; align-items:center; gap:10px;
+    border:1px solid var(--ink); transition:transform .28s ease, box-shadow .28s ease;
+    position:relative; overflow:hidden;
+  }
+  .btn-primary::before{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(120deg, var(--coral), var(--gold));
+    opacity:0; transition:opacity .35s ease;
+  }
+  .btn-primary span{position:relative; z-index:1; display:inline-flex; align-items:center; gap:10px;}
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:0 18px 34px -14px rgba(20,23,31,0.5);}
+  .btn-primary:hover::before{opacity:1;}
+
+  .btn-ghost{
+    display:inline-flex; align-items:center; gap:9px; font-weight:600; font-size:0.96rem;
+    padding:16px 6px; border-bottom:1px solid var(--line);
+    transition:gap .25s ease, border-color .25s ease;
+  }
+  .btn-ghost:hover{gap:14px; border-color:var(--ink);}
+
+  /* swatch strip - signature element */
+  .swatch-strip{display:flex; gap:14px; margin-top:4.2rem; flex-wrap:wrap;}
+  .swatch{
+    flex:1 1 200px; min-width:190px;
+    border-radius:14px 14px 6px 6px;
+    padding:20px 20px 22px;
+    position:relative; overflow:hidden;
+    background:var(--ink);
+    color:var(--paper);
+    cursor:pointer;
+    transition:transform .4s cubic-bezier(.16,.84,.44,1), box-shadow .4s ease;
+    box-shadow:var(--shadow-sm);
+  }
+  .swatch::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:6px;
+  }
+  .swatch:nth-child(1)::before{background:var(--coral);}
+  .swatch:nth-child(2)::before{background:var(--gold);}
+  .swatch:nth-child(3)::before{background:var(--teal);}
+  .swatch:hover{transform:translateY(-10px) rotate(-1deg); box-shadow:var(--shadow-lg);}
+  .swatch:nth-child(2):hover{transform:translateY(-14px) rotate(1deg);}
+  .swatch .num{font-family:'IBM Plex Mono',monospace; font-size:0.7rem; opacity:0.55; letter-spacing:.08em;}
+  .swatch h4{font-size:1.12rem; margin:10px 0 6px; font-weight:500;}
+  .swatch p{font-size:0.85rem; color:rgba(250,248,244,0.65); line-height:1.5;}
+
+  /* ---------- SOCIAL PROOF ---------- */
+  .proof{padding:56px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--paper-dim);}
+  .proof-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:2rem;}
+  .proof-item{text-align:center;}
+  .proof-item .num{font-family:'Fraunces',serif; font-size:2.5rem; font-weight:600; color:var(--ink);}
+  .proof-item .lbl{font-size:0.85rem; color:var(--slate); margin-top:4px;}
+
+  /* ---------- SECTION shared ---------- */
+  section{padding:130px 0;}
+  .section-head{max-width:620px; margin-bottom:4.4rem;}
+  .section-head h2{font-size:clamp(2rem,4vw,2.9rem); margin-top:16px;}
+  .section-head p{color:var(--slate); font-size:1.08rem; margin-top:16px; line-height:1.65;}
+
+  /* ---------- FEATURES ---------- */
+  .features-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1.8rem;}
+  .feature-card{
+    background:#fff; border:1px solid var(--line); border-radius:20px; padding:2.6rem 2.2rem;
+    transition:transform .4s cubic-bezier(.16,.84,.44,1), box-shadow .4s ease, border-color .4s ease;
+  }
+  .feature-card:hover{transform:translateY(-8px); box-shadow:var(--shadow-lg); border-color:transparent;}
+  .feature-icon{
+    width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+    margin-bottom:1.6rem; color:#fff;
+  }
+  .feature-card:nth-child(1) .feature-icon{background:linear-gradient(135deg,var(--coral),var(--coral-deep));}
+  .feature-card:nth-child(2) .feature-icon{background:linear-gradient(135deg,var(--gold),var(--gold-deep));}
+  .feature-card:nth-child(3) .feature-icon{background:linear-gradient(135deg,var(--teal),var(--teal-deep));}
+  .feature-card h3{font-size:1.4rem; margin-bottom:0.7rem; font-weight:600;}
+  .feature-card > p{color:var(--slate); font-size:0.96rem; line-height:1.6; margin-bottom:1.4rem;}
+  .feature-card ul{display:flex; flex-direction:column; gap:0.55rem;}
+  .feature-card li{font-size:0.87rem; color:var(--ink-soft); display:flex; gap:8px; align-items:flex-start;}
+  .feature-card li svg{flex-shrink:0; margin-top:3px;}
+  .feature-link{display:inline-flex; align-items:center; gap:7px; margin-top:1.6rem; font-weight:600; font-size:0.87rem; transition:gap .25s ease;}
+  .feature-card:hover .feature-link{gap:12px;}
+
+  /* ---------- SHOWCASE ---------- */
+  .showcase{background:var(--ink); color:var(--paper); border-radius:32px; margin:0 28px; padding:100px 0;}
+  .showcase .wrap{max-width:1160px;}
+  .showcase .eyebrow{color:rgba(250,248,244,0.55);}
+  .showcase .section-head h2{color:var(--paper);}
+  .showcase .section-head p{color:rgba(250,248,244,0.62);}
+  .tabs{display:flex; gap:10px; margin-bottom:3rem; flex-wrap:wrap;}
+  .tab-btn{
+    padding:11px 20px; border-radius:100px; border:1px solid var(--line-light);
+    background:transparent; color:rgba(250,248,244,0.7); font-size:0.88rem; font-weight:500;
+    transition:all .3s ease;
+  }
+  .tab-btn.active{background:var(--paper); color:var(--ink); border-color:var(--paper);}
+  .tab-panels{position:relative;}
+  .tab-panel{display:none; grid-template-columns:1.1fr 1fr; gap:3.2rem; align-items:center;}
+  .tab-panel.active{display:grid;}
+  .mockup{
+    aspect-ratio:4/3.1; border-radius:20px; position:relative; overflow:hidden;
+    box-shadow:0 40px 80px -30px rgba(0,0,0,0.6);
+  }
+  .mockup .layer{position:absolute; inset:0;}
+  .mockup-1{background:linear-gradient(155deg,#FF8A6B,#E8502F 55%, #7A2A16);}
+  .mockup-2{background:linear-gradient(155deg,#FFD65C,#D69E00 55%,#7A5900);}
+  .mockup-3{background:linear-gradient(155deg,#1FB3B1,#0A5F5E 60%,#052E2D);}
+  .mockup-grain{background-image:radial-gradient(rgba(255,255,255,0.14) 1px, transparent 1px); background-size:5px 5px; mix-blend-mode:overlay;}
+  .mockup-card{
+    position:absolute; bottom:20px; left:20px; right:20px;
+    background:rgba(20,23,31,0.55); backdrop-filter:blur(14px);
+    border:1px solid rgba(250,248,244,0.18); border-radius:14px; padding:18px 20px;
+  }
+  .mockup-card .m-eyebrow{font-family:'IBM Plex Mono',monospace; font-size:0.65rem; letter-spacing:.1em; opacity:0.7; text-transform:uppercase;}
+  .mockup-card h5{font-family:'Fraunces',serif; font-weight:500; font-size:1.15rem; margin-top:4px;}
+  .showcase-copy h3{font-size:1.9rem; margin-bottom:1.1rem;}
+  .showcase-copy p{color:rgba(250,248,244,0.68); line-height:1.7; margin-bottom:1.6rem;}
+  .showcase-stats{display:flex; gap:2.2rem; margin-top:1.8rem;}
+  .showcase-stats div .n{font-family:'Fraunces',serif; font-size:1.7rem;}
+  .showcase-stats div .l{font-size:0.78rem; color:rgba(250,248,244,0.55); margin-top:2px;}
+
+  /* ---------- BENEFITS ---------- */
+  .benefits-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:20px; overflow:hidden;}
+  .benefit{background:var(--paper); padding:2.6rem 2rem; transition:background .3s ease;}
+  .benefit:hover{background:#fff;}
+  .benefit .glyph{
+    width:42px; height:42px; border-radius:11px; margin-bottom:1.2rem;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--paper-dim); color:var(--ink);
+  }
+  .benefit h4{font-size:1.08rem; font-weight:600; margin-bottom:0.5rem;}
+  .benefit p{font-size:0.88rem; color:var(--slate); line-height:1.6;}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .test-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1.6rem;}
+  .test-card{
+    border-radius:20px; padding:2.4rem 2.1rem; position:relative;
+    background:#fff; border:1px solid var(--line);
+    transition:transform .4s cubic-bezier(.16,.84,.44,1), box-shadow .4s ease;
+  }
+  .test-card:hover{transform:translateY(-6px); box-shadow:var(--shadow-lg);}
+  .test-card .quote-mark{font-family:'Fraunces',serif; font-size:3rem; line-height:1; color:var(--coral); opacity:0.35; margin-bottom:0.4rem;}
+  .test-card p.body{font-size:1rem; line-height:1.65; margin-bottom:1.8rem; color:var(--ink-soft);}
+  .test-person{display:flex; align-items:center; gap:12px;}
+  .avatar{width:42px; height:42px; border-radius:50%; flex-shrink:0;}
+  .test-card:nth-child(1) .avatar{background:linear-gradient(135deg,var(--coral),var(--gold));}
+  .test-card:nth-child(2) .avatar{background:linear-gradient(135deg,var(--gold),var(--teal));}
+  .test-card:nth-child(3) .avatar{background:linear-gradient(135deg,var(--teal),var(--coral));}
+  .test-person .name{font-weight:600; font-size:0.92rem;}
+  .test-person .role{font-size:0.78rem; color:var(--slate);}
+
+  /* ---------- PRICING ---------- */
+  .pricing-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1.6rem; align-items:stretch;}
+  .price-card{
+    border-radius:22px; padding:2.6rem 2.2rem; border:1px solid var(--line); background:#fff;
+    display:flex; flex-direction:column; transition:transform .4s cubic-bezier(.16,.84,.44,1), box-shadow .4s ease, border-color .4s ease;
+  }
+  .price-card:hover{transform:translateY(-8px); box-shadow:var(--shadow-lg);}
+  .price-card.featured{background:var(--ink); color:var(--paper); border-color:var(--ink); transform:scale(1.03);}
+  .price-card.featured:hover{transform:scale(1.03) translateY(-8px);}
+  .price-card .swatch-dot{width:34px; height:34px; border-radius:9px; margin-bottom:1.4rem;}
+  .price-card:nth-child(1) .swatch-dot{background:linear-gradient(135deg,var(--coral),var(--coral-deep));}
+  .price-card:nth-child(2) .swatch-dot{background:linear-gradient(135deg,var(--gold),var(--gold-deep));}
+  .price-card:nth-child(3) .swatch-dot{background:linear-gradient(135deg,var(--teal),var(--teal-deep));}
+  .price-card h4{font-size:1.3rem; margin-bottom:0.4rem; font-weight:600;}
+  .price-card .desc{font-size:0.86rem; color:var(--slate); margin-bottom:1.6rem;}
+  .price-card.featured .desc{color:rgba(250,248,244,0.62);}
+  .price-card .price{font-family:'Fraunces',serif; font-size:2.4rem; margin-bottom:0.3rem;}
+  .price-card .price span{font-family:'Inter',sans-serif; font-size:0.9rem; color:var(--slate); font-weight:500;}
+  .price-card.featured .price span{color:rgba(250,248,244,0.6);}
+  .price-card ul{margin:1.8rem 0 2rem; display:flex; flex-direction:column; gap:0.7rem; flex-grow:1;}
+  .price-card li{font-size:0.88rem; display:flex; gap:9px; align-items:flex-start;}
+  .price-card .pbtn{
+    text-align:center; padding:13px; border-radius:100px; font-weight:600; font-size:0.9rem;
+    background:var(--ink); color:var(--paper); transition:transform .25s ease, opacity .25s ease;
+  }
+  .price-card.featured .pbtn{background:var(--paper); color:var(--ink);}
+  .price-card .pbtn:hover{transform:translateY(-2px); opacity:0.88;}
+  .badge{
+    position:absolute; top:-13px; left:50%; transform:translateX(-50%);
+    background:var(--coral); color:#fff; font-size:0.7rem; font-weight:700; padding:5px 14px;
+    border-radius:100px; letter-spacing:.04em; text-transform:uppercase;
+  }
+  .price-card{position:relative;}
+
+  /* ---------- FAQ ---------- */
+  .faq-wrap{max-width:760px; margin:0 auto;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    width:100%; display:flex; justify-content:space-between; align-items:center; gap:20px;
+    background:none; border:none; padding:1.7rem 0; text-align:left;
+    font-family:'Fraunces',serif; font-size:1.15rem; font-weight:500; color:var(--ink);
+  }
+  .faq-q .plus{
+    width:26px; height:26px; border-radius:50%; border:1px solid var(--line); flex-shrink:0;
+    position:relative; transition:transform .35s ease, background .3s ease, border-color .3s ease;
+  }
+  .faq-q .plus::before, .faq-q .plus::after{
+    content:''; position:absolute; background:var(--ink); top:50%; left:50%;
+  }
+  .faq-q .plus::before{width:10px; height:1.4px; transform:translate(-50%,-50%);}
+  .faq-q .plus::after{width:1.4px; height:10px; transform:translate(-50%,-50%); transition:opacity .3s ease;}
+  .faq-item.open .plus{transform:rotate(180deg); background:var(--ink); border-color:var(--ink);}
+  .faq-item.open .plus::before, .faq-item.open .plus::after{background:var(--paper);}
+  .faq-item.open .plus::after{opacity:0;}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .45s cubic-bezier(.16,.84,.44,1);}
+  .faq-a p{padding-bottom:1.7rem; color:var(--slate); font-size:0.96rem; line-height:1.65; max-width:640px;}
+
+  /* ---------- CTA ---------- */
+  .cta-band{
+    border-radius:32px; margin:0 28px; padding:100px 40px; text-align:center; position:relative; overflow:hidden;
+    background: linear-gradient(135deg, var(--coral) 0%, var(--gold) 50%, var(--teal) 100%);
+  }
+  .cta-band::before{
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(ellipse 500px 300px at 50% 0%, rgba(255,255,255,0.35), transparent 70%);
+  }
+  .cta-band h2{position:relative; z-index:1; font-size:clamp(2.1rem,4.6vw,3.4rem); color:#fff; max-width:680px; margin:0 auto 1.4rem;}
+  .cta-band p{position:relative; z-index:1; color:rgba(255,255,255,0.9); font-size:1.08rem; margin-bottom:2.4rem;}
+  .cta-band .btn-primary{background:#fff; color:var(--ink); border-color:#fff;}
+  .cta-band .btn-primary::before{background:var(--ink);}
+  .cta-band .btn-primary:hover span{color:#fff;}
+  .cta-band .btn-primary{position:relative; z-index:1;}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:100px 0 40px;}
+  .foot-top{display:grid; grid-template-columns:1.6fr repeat(3,1fr); gap:2.4rem; padding-bottom:4rem; border-bottom:1px solid var(--line);}
+  .foot-brand p{color:var(--slate); font-size:0.92rem; margin-top:1rem; max-width:280px; line-height:1.6;}
+  .foot-col h5{font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--slate); margin-bottom:1.2rem;}
+  .foot-col ul{display:flex; flex-direction:column; gap:0.7rem;}
+  .foot-col a{font-size:0.92rem; color:var(--ink-soft); transition:color .25s ease;}
+  .foot-col a:hover{color:var(--coral-deep);}
+  .foot-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:2rem; flex-wrap:wrap; gap:1rem;}
+  .foot-bottom p{font-size:0.82rem; color:var(--slate);}
+  .socials{display:flex; gap:12px;}
+  .socials a{
+    width:38px; height:38px; border-radius:50%; border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; transition:all .3s ease;
+  }
+  .socials a:hover{background:var(--ink); border-color:var(--ink); color:var(--paper); transform:translateY(-3px);}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .nav-links, .nav-cta{display:none;}
+    .nav-burger{display:flex;}
+    .mobile-menu{display:flex;}
+    .proof-grid{grid-template-columns:repeat(2,1fr); gap:2.4rem;}
+    .features-grid, .benefits-grid, .test-grid, .pricing-grid{grid-template-columns:1fr;}
+    .tab-panel.active{grid-template-columns:1fr; gap:2rem;}
+    .foot-top{grid-template-columns:1fr 1fr; gap:2.6rem;}
+    section{padding:88px 0;}
+    .showcase{padding:70px 0; margin:0 16px;}
+    .cta-band{margin:0 16px; padding:70px 24px;}
+    .price-card.featured{transform:none;}
+    .price-card.featured:hover{transform:translateY(-8px);}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 20px;}
+    .foot-top{grid-template-columns:1fr;}
+    .hero{padding:130px 0 70px;}
+    .showcase{border-radius:22px;}
+    .cta-band{border-radius:22px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="nav" id="navbar">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand"><span class="brand-mark"></span>Dchosen Concept</a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#testimonials">Stories</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#contact" class="nav-cta">Book a consult
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <button class="nav-burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services">Services</a>
+  <a href="#work">Work</a>
+  <a href="#testimonials">Stories</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contact" class="btn-primary" style="justify-content:center; margin-top:1rem;"><span>Book a consult</span></a>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div id="blob"></div>
+  <div class="wrap hero-inner">
+    <div class="eyebrow reveal in"><span class="dot" style="background:var(--coral)"></span>Education &middot; Design &middot; Painting</div>
+    <h1 class="reveal in">Clarity, <em>by design.</em></h1>
+    <p class="sub reveal in" style="transition-delay:.1s">Dchosen Concept is a studio for people mid-transformation — students choosing their next step, founders sharpening their brand, and homeowners reimagining a room. One studio, three crafts, the same eye for what fits.</p>
+    <div class="hero-actions reveal in" style="transition-delay:.2s">
+      <a href="#contact" class="btn-primary"><span>Book a free consultation
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span></a>
+      <a href="#work" class="btn-ghost">See our work
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
+    </div>
+
+    <div class="swatch-strip reveal in stagger" style="transition-delay:.3s">
+      <div class="swatch" style="--i:0" data-target="services">
+        <div class="num">01 &middot; Students</div>
+        <h4>Find Your Path</h4>
+        <p>Academic & career consultation for the choices that shape the next ten years.</p>
+      </div>
+      <div class="swatch" style="--i:1" data-target="services">
+        <div class="num">02 &middot; Businesses</div>
+        <h4>Build Your Brand</h4>
+        <p>Identity and graphic design for founders who need to look as sharp as they operate.</p>
+      </div>
+      <div class="swatch" style="--i:2" data-target="services">
+        <div class="num">03 &middot; Homeowners</div>
+        <h4>Repaint the Picture</h4>
+        <p>Interior and exterior painting, from one accent wall to a full facade refresh.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOCIAL PROOF ================= -->
+<section class="proof" style="padding:56px 0;">
+  <div class="wrap proof-grid">
+    <div class="proof-item reveal"><div class="num">420+</div><div class="lbl">Students guided</div></div>
+    <div class="proof-item reveal" style="transition-delay:.08s"><div class="num">130+</div><div class="lbl">Brands designed</div></div>
+    <div class="proof-item reveal" style="transition-delay:.16s"><div class="num">2,800+</div><div class="lbl">Rooms transformed</div></div>
+    <div class="proof-item reveal" style="transition-delay:.24s"><div class="num">4.9/5</div><div class="lbl">Average client rating</div></div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dot" style="background:var(--teal)"></span>What we do</div>
+      <h2>Three crafts. One standard of care.</h2>
+      <p>Every engagement starts the same way — we listen first, then bring the right specialist to the table. No generalists, no guesswork.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></div>
+        <h3>Educational Consultation</h3>
+        <p>One-on-one guidance for students mapping majors, colleges, applications, or a career pivot.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Personalized roadmap sessions</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>College & major matching</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Application & essay coaching</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Career pivot planning</li>
+        </ul>
+        <a href="#contact" class="feature-link">Start with a consult →</a>
+      </div>
+
+      <div class="feature-card reveal" style="transition-delay:.1s">
+        <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.5-.7 1.5-1.5 0-.4-.1-.7-.4-1-.2-.3-.4-.6-.4-1 0-.8.7-1.5 1.5-1.5H16c3.3 0 6-2.7 6-6 0-4.4-4.5-9-10-9z"/></svg></div>
+        <h3>Graphic & Brand Design</h3>
+        <p>Visual identity systems for founders and small businesses who need to look the part.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Logo & identity systems</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Marketing & social templates</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Packaging & print design</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Brand guideline books</li>
+        </ul>
+        <a href="#contact" class="feature-link">Start your identity →</a>
+      </div>
+
+      <div class="feature-card reveal" style="transition-delay:.2s">
+        <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.37 2.63L14 7l-1.59-1.59a2 2 0 00-2.82 0L8 7l9 9 1.59-1.59a2 2 0 000-2.82L17 10l4.37-4.37a2.12 2.12 0 10-3-3z"/><path d="M9 8c-2 3-4 3.5-7 4l8 8c.5-3 1-5 4-7"/></svg></div>
+        <h3>Interior & Exterior Painting</h3>
+        <p>Professional painting for homeowners — from a single accent wall to a full exterior refresh.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--teal-deep)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Color consultation & sampling</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--teal-deep)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Interior wall & trim painting</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--teal-deep)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Exterior siding & facade work</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--teal-deep)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Prep, priming & cleanup included</li>
+        </ul>
+        <a href="#contact" class="feature-link">Get a quote →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SHOWCASE ================= -->
+<section id="work">
+  <div class="showcase">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow"><span class="dot" style="background:var(--gold)"></span>Recent work</div>
+        <h2>See it before you commit.</h2>
+        <p>A sample of paths mapped, brands built, and rooms transformed.</p>
+      </div>
+
+      <div class="tabs reveal">
+        <button class="tab-btn active" data-tab="1">Education</button>
+        <button class="tab-btn" data-tab="2">Design</button>
+        <button class="tab-btn" data-tab="3">Painting</button>
+      </div>
+
+      <div class="tab-panels reveal">
+        <div class="tab-panel active" data-panel="1">
+          <div class="mockup mockup-1">
+            <div class="layer mockup-grain"></div>
+            <div class="mockup-card">
+              <div class="m-eyebrow">Case study</div>
+              <h5>From undecided to pre-med, in one semester</h5>
+            </div>
+          </div>
+          <div class="showcase-copy">
+            <h3>A roadmap, not just advice</h3>
+            <p>We start with what a student actually enjoys, then work backward into majors, schools, and applications that fit — not the other way around. Every plan is written down, with milestones you can check off.</p>
+            <div class="showcase-stats">
+              <div><div class="n">92%</div><div class="l">Accepted to first-choice school</div></div>
+              <div><div class="n">6</div><div class="l">Sessions, on average</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="2">
+          <div class="mockup mockup-2">
+            <div class="layer mockup-grain"></div>
+            <div class="mockup-card">
+              <div class="m-eyebrow">Case study</div>
+              <h5>A bakery's identity, rebuilt in three weeks</h5>
+            </div>
+          </div>
+          <div class="showcase-copy">
+            <h3>Brands that hold up everywhere</h3>
+            <p>Logo, packaging, social templates, signage — designed together so nothing looks like an afterthought. You leave with a guideline book your whole team can use without calling us.</p>
+            <div class="showcase-stats">
+              <div><div class="n">3 wks</div><div class="l">Average turnaround</div></div>
+              <div><div class="n">130+</div><div class="l">Brands launched</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="3">
+          <div class="mockup mockup-3">
+            <div class="layer mockup-grain"></div>
+            <div class="mockup-card">
+              <div class="m-eyebrow">Case study</div>
+              <h5>A 1920s bungalow, refreshed inside and out</h5>
+            </div>
+          </div>
+          <div class="showcase-copy">
+            <h3>Color you can trust in daylight</h3>
+            <p>We sample every color on your actual walls, at the actual time of day you'll see it most. Prep and priming are never skipped, and cleanup means you'd never know we were there.</p>
+            <div class="showcase-stats">
+              <div><div class="n">2,800+</div><div class="l">Rooms completed</div></div>
+              <div><div class="n">2 yr</div><div class="l">Workmanship guarantee</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BENEFITS ================= -->
+<section id="benefits">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dot" style="background:var(--coral)"></span>Why Dchosen Concept</div>
+      <h2>The same discipline, three different crafts.</h2>
+    </div>
+    <div class="benefits-grid reveal">
+      <div class="benefit"><div class="glyph"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6.5 7 .9-5 4.9 1.2 7L12 18l-6.2 3.3 1.2-7-5-4.9 7-.9z"/></svg></div><h4>Senior specialists only</h4><p>No trainees learning on your project — every session, design, or job is led by someone who's done it hundreds of times.</p></div>
+      <div class="benefit"><div class="glyph"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg></div><h4>Fixed-scope pricing</h4><p>You know the price before we start. No hourly surprises, no change orders you didn't approve.</p></div>
+      <div class="benefit"><div class="glyph"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><h4>Fast, honest turnaround</h4><p>Realistic timelines, communicated up front, and updates along the way — not just at the deadline.</p></div>
+      <div class="benefit"><div class="glyph"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4M7.8 4.8a2 2 0 011.9-1.3h4.6a2 2 0 011.9 1.3l.7 1.9a2 2 0 001.9 1.3h2a2 2 0 012 2v9.4a2 2 0 01-2 2H4.2a2 2 0 01-2-2V10a2 2 0 012-2h2a2 2 0 001.9-1.3z"/></svg></div><h4>Satisfaction guarantee</h4><p>Not happy with a plan, a design round, or a wall? We revise it or make it right — that's the standard.</p></div>
+      <div class="benefit"><div class="glyph"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.4 14.5L16 10 4 20"/><circle cx="18" cy="6" r="3"/></svg></div><h4>One studio, three crafts</h4><p>Rebranding a home business and repainting the office to match? We coordinate it under one roof.</p></div>
+      <div class="benefit"><div class="glyph"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><h4>Local & vetted</h4><p>Every consultant, designer, and painter is background-checked, insured, and reviewed after every job.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dot" style="background:var(--teal)"></span>Client stories</div>
+      <h2>Told by the people we worked with.</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card reveal">
+        <div class="quote-mark">"</div>
+        <p class="body">I went in undecided between six majors. My consultant helped me actually narrow it down using what I liked doing on weekends, not just test scores. I start pre-med this fall.</p>
+        <div class="test-person"><div class="avatar"></div><div><div class="name">Amara T.</div><div class="role">Incoming college sophomore</div></div></div>
+      </div>
+      <div class="test-card reveal" style="transition-delay:.1s">
+        <div class="quote-mark">"</div>
+        <p class="body">Our bakery had a logo from a $20 template site. Dchosen Concept rebuilt everything — packaging, signage, Instagram templates — and our wholesale orders doubled within two months.</p>
+        <div class="test-person"><div class="avatar"></div><div><div class="name">Marcus D.</div><div class="role">Founder, Hearth & Rye Bakery</div></div></div>
+      </div>
+      <div class="test-card reveal" style="transition-delay:.2s">
+        <div class="quote-mark">"</div>
+        <p class="body">They sampled five greens on our actual siding before we picked one. The crew was tidy, on time, and the exterior still looks brand new two years later.</p>
+        <div class="test-person"><div class="avatar"></div><div><div class="name">The Alvarez Family</div><div class="role">Homeowners, Maple Street</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dot" style="background:var(--gold)"></span>Pricing</div>
+      <h2>Straightforward packages, per craft.</h2>
+      <p>Every package starts with a free discovery call. Custom scopes are always available — this is just where most people start.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="swatch-dot"></div>
+        <h4>Pathfinder</h4>
+        <div class="desc">For students & families</div>
+        <div class="price">$450 <span>/ 3-session package</span></div>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>90-min discovery session</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Written roadmap & timeline</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Two follow-up sessions</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Email support between calls</li>
+        </ul>
+        <a href="#contact" class="pbtn">Book Pathfinder</a>
+      </div>
+
+      <div class="price-card featured reveal" style="transition-delay:.1s">
+        <span class="badge">Most booked</span>
+        <div class="swatch-dot"></div>
+        <h4>Identity</h4>
+        <div class="desc">For businesses & founders</div>
+        <div class="price">$1,200 <span>starting</span></div>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Logo & full identity system</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Brand guideline book</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>10 social & marketing templates</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>2 rounds of revisions</li>
+        </ul>
+        <a href="#contact" class="pbtn">Book Identity</a>
+      </div>
+
+      <div class="price-card reveal" style="transition-delay:.2s">
+        <div class="swatch-dot"></div>
+        <h4>Refresh</h4>
+        <div class="desc">For homeowners</div>
+        <div class="price">$899 <span>per room, from</span></div>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>In-home color consultation</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Prep, prime & two coats</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Trim & ceiling included</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>2-year workmanship guarantee</li>
+        </ul>
+        <a href="#contact" class="pbtn">Get a quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head reveal" style="margin:0 auto 3.5rem; text-align:center; max-width:560px;">
+      <div class="eyebrow" style="justify-content:center;"><span class="dot" style="background:var(--coral)"></span>FAQ</div>
+      <h2>Questions, answered.</h2>
+    </div>
+    <div class="faq-wrap reveal">
+      <div class="faq-item open">
+        <button class="faq-q">Can I book more than one service at once? <span class="plus"></span></button>
+        <div class="faq-a"><p>Yes — many clients start with a design or painting project and add educational consultation for a family member, or vice versa. We coordinate scheduling across teams so nothing overlaps awkwardly.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How does the free discovery call work? <span class="plus"></span></button>
+        <div class="faq-a"><p>It's a 20-minute call or video chat where we learn what you need and whether we're the right fit. No pressure, no obligation — you'll leave with a clear next step either way.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do you serve areas outside the city? <span class="plus"></span></button>
+        <div class="faq-a"><p>Design and educational consultation are fully remote, so location doesn't matter. Painting is available within a 60-mile radius of our home base — ask us during your discovery call.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What if I'm not happy with the result? <span class="plus"></span></button>
+        <div class="faq-a"><p>Every package includes revision rounds, and our satisfaction guarantee means we'll keep refining a plan, design, or paint job until it's right — that's built into the price, not an upsell.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How far in advance should I book painting? <span class="plus"></span></button>
+        <div class="faq-a"><p>Most exterior work books 3–4 weeks out in peak season (spring and fall); interior work typically has availability within 1–2 weeks. We'll give you a real date on your discovery call.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is educational consultation only for college-bound students? <span class="plus"></span></button>
+        <div class="faq-a"><p>No — we also work with students exploring trade paths, gap years, and career changers of any age. The process is the same: understand what you actually want, then map a realistic path to it.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section style="padding-top:0;">
+  <div class="cta-band reveal" id="contact">
+    <h2>Ready to see it clearly?</h2>
+    <p>Book a free discovery call — no pressure, just a clear next step.</p>
+    <a href="#" class="btn-primary"><span>Book your free consultation
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </span></a>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#top" class="brand"><span class="brand-mark"></span>Dchosen Concept</a>
+        <p>A studio for people mid-transformation. Educational consultation, brand design, and painting — under one roof, held to one standard.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Educational consultation</a></li>
+          <li><a href="#services">Graphic & brand design</a></li>
+          <li><a href="#services">Interior & exterior painting</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#work">Our work</a></li>
+          <li><a href="#testimonials">Client stories</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:dchosen531@gmail.com">dchosen531@gmail.com</a></li>
+          <li><a href="tel:+2349138171550">09138171550</a></li>
+          <li><a href="#">Mon–Fri, 9am–6pm</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Dchosen Concept Studio. All rights reserved.</p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="#" aria-label="Pinterest"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 20c1-4 1.5-6 1.5-6M12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav shadow
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  }, {passive:true});
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+    burger.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    burger.setAttribute('aria-expanded', false);
+  }));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12, rootMargin:'0px 0px -60px 0px'});
+  revealEls.forEach(el => io.observe(el));
+
+  // Hero ambient blob follows cursor subtly
+  const blob = document.getElementById('blob');
+  const hero = document.querySelector('.hero');
+  hero.addEventListener('mousemove', (e) => {
+    const r = hero.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width/2) * 0.06;
+    const y = (e.clientY - r.top - r.height/2) * 0.06;
+    blob.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  // Showcase tabs
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabPanels = document.querySelectorAll('.tab-panel');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      tabPanels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelector(`.tab-panel[data-panel="${btn.dataset.tab}"]`).classList.add('active');
+    });
+  });
+
+  // Swatches scroll to services + also cycle showcase tab
+  document.querySelectorAll('.swatch').forEach((sw, i) => {
+    sw.addEventListener('click', () => {
+      document.getElementById('services').scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    if (item.classList.contains('open')) { a.style.maxHeight = a.scrollHeight + 'px'; }
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(other => {
+        other.classList.remove('open');
+        other.querySelector('.faq-a').style.maxHeight = 0;
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+</script>
+</body>
+</html>
